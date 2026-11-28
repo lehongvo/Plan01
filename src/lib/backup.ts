@@ -1,4 +1,4 @@
-import { courseStore } from "./course-progress";
+import { COURSE_RESET, courseStore } from "./course-progress";
 import { isRecord } from "./local-store";
 import { planStore } from "./plan-progress";
 
@@ -24,5 +24,5 @@ export function importBackup(text: string) {
 /** Clears all progress and notes. */
 export function resetAll() {
   planStore.set(planStore.empty);
-  courseStore.set(courseStore.empty);
+  courseStore.set(COURSE_RESET);
 }

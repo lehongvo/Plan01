@@ -862,3 +862,35 @@ export function codeUrl(video: Video) {
   const folder = video.lesson === null ? undefined : CODE_FOLDERS[video.lesson];
   return folder ? `${course.repo}/tree/main/${folder}` : null;
 }
+
+const lessons = (first: number, last: number) => Array.from({ length: last - first + 1 }, (_, i) => first + i);
+
+/**
+ * Course work already done outside this site, ticked once in each browser. Each seed is applied
+ * only to progress that has not recorded its id yet, so anything unticked afterwards stays unticked.
+ */
+export const COURSE_SEEDS: { id: string; lessons: number[]; tasks: string[] }[] = [
+  {
+    // Rust Book ch.1–10 studied in github.com/lehongvo/Caramen, checked on 28/11/2026, plus a
+    // 5/5 quiz on ownership, borrowing and lifetimes. Not done yet: the Grep project (lesson 49,
+    // lib.rs in 60), todo!/unimplemented! (50), macros (74–78), the bonus tip, day 7 and every
+    // Rustlings task.
+    id: "basics-2026-11-28",
+    lessons: [
+      ...lessons(0, 48), // days 1–3: basics, control flow, ownership, structs, enums, errors
+      ...lessons(51, 57), // Vec, String, format!, HashMap, HashSet
+      58, 59, 81, // packages and crates, modules, Cargo
+      ...lessons(61, 67), // generics and traits
+      ...lessons(68, 73), // lifetimes
+    ],
+    tasks: [
+      "1:0", // Rust + rust-analyzer installed
+      "2:3", // Rust Book ch.4 (learn_05_ownership)
+      "2:5", // Rectangle with area() and can_hold() (learn_06_structs)
+      "3:2", // parse numbers and return a Result (learn_09_error_handling)
+      "4:3", // word frequency with a HashMap (learn_08_collections)
+      "5:3", // Summary trait for Article and Tweet (learn_10, before challenge V3)
+      "6:1", // Rust Book 10.3 lifetimes (learn_10)
+    ],
+  },
+];
