@@ -8,10 +8,12 @@ import {
   PER_DAY,
   PRACTICE_DAYS,
   PRACTICE_START,
-  clampPracticeDay,
+  dayOfProblem,
   daysOfLevel,
   doneOnDay,
   doneTotal,
+  lastDone,
+  nextProblem,
   practiceActions,
   practiceDayFor,
   problem,
@@ -28,7 +30,10 @@ function ProblemTitle({ title }: { title: string }) {
   return title.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Fragment key={i}>{part}</Fragment>));
 }
 
-/** The daily 20: one checklist per day for the 1000 problems, any day can be ticked. */
+/**
+ * The daily 20: one checklist per day for the 1000 problems, ticked strictly in order. Only the next
+ * problem can be ticked and only the last done one unticked.
+ */
 export default function DailyPractice() {
   const { lang, t } = useI18n();
   const progress = usePracticeProgress();
@@ -37,7 +42,11 @@ export default function DailyPractice() {
 
   const todayRaw = today ? practiceDayFor(today) : null;
   const todayDay = todayRaw !== null && todayRaw >= 1 && todayRaw <= PRACTICE_DAYS ? todayRaw : null;
-  const day = picked ?? (todayRaw === null ? 1 : clampPracticeDay(todayRaw));
+  const next = nextProblem(progress);
+  const undoable = lastDone(progress);
+  // Open on the day of the next problem: that is where work continues, ahead of or behind the calendar.
+  const nextDay = next === null ? PRACTICE_DAYS : dayOfProblem(next);
+  const day = picked ?? nextDay;
   const problems = problemsOfDay(day).map(problem);
   const done = doneOnDay(day, progress);
   const first = problems[0];
@@ -101,12 +110,15 @@ export default function DailyPractice() {
       </div>
       <div className="practice-status">
         <span className="count">{t.practice.done(done, PER_DAY)}</span>
-        {todayDay !== null && day !== todayDay && (
-          <button type="button" className="link-button" onClick={() => setPicked(todayDay)}>
-            {t.practice.backToToday}
+        {next !== null && day !== nextDay ? (
+          <button type="button" className="link-button" onClick={() => setPicked(nextDay)}>
+            {t.practice.goToNext(problem(next).code, nextDay)}
           </button>
+        ) : (
+          next !== null && <span className="count">{t.practice.nextIs(problem(next).code)}</span>
         )}
       </div>
+      <p className="practice-order">{t.practice.order}</p>
 
       <details className="practice-days">
         <summary>{t.practice.allDays}</summary>
@@ -143,15 +155,21 @@ export default function DailyPractice() {
       <ol className="problem-list">
         {problems.map((item) => {
           const checked = Boolean(progress.done[item.n]);
+          const isNext = item.n === next;
+          const enabled = isNext || (checked && item.n === undoable);
+          const nextCode = next === null ? "" : problem(next).code;
+          const hint = enabled ? undefined : checked ? t.practice.undoOnly(problem(undoable).code) : t.practice.locked(nextCode);
+          const state = `${checked ? " is-done" : ""}${isNext ? " is-next" : ""}${!checked && !isNext ? " is-locked" : ""}`;
           return (
-            <li key={item.n} className={`problem-row${checked ? " is-done" : ""}`}>
-              <label className="check-hit">
+            <li key={item.n} className={`problem-row${state}`}>
+              <label className="check-hit" title={hint}>
                 <input
                   type="checkbox"
                   className="check"
                   checked={checked}
+                  disabled={!enabled}
                   onChange={(event) => toggle(item, event.target.checked, event.target)}
-                  aria-label={t.practice.markDone(item.code, item.title.replaceAll("`", ""))}
+                  aria-label={`${t.practice.markDone(item.code, item.title.replaceAll("`", ""))}${hint ? ` (${hint})` : ""}`}
                 />
               </label>
               <div className="problem-main">
@@ -159,6 +177,7 @@ export default function DailyPractice() {
                   <ProblemTitle title={item.title} />
                 </a>
                 <span className="problem-meta">
+                  {isNext && <span className="next-pill">{t.practice.nextBadge}</span>}
                   <span className="problem-code">{item.code}</span>
                   <span className={`difficulty difficulty-${item.difficulty}`}>
                     {t.practice.difficulty[item.difficulty]}

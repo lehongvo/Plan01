@@ -1364,6 +1364,39 @@ button.day-chip.is-done {
   background: var(--surface-2);
 }
 
+.problem-row.is-next {
+  background: var(--accent-soft);
+}
+
+.problem-row.is-next + .problem-row {
+  border-top-color: transparent;
+}
+
+.problem-row .check:disabled {
+  cursor: not-allowed;
+}
+
+.problem-row.is-locked .check {
+  opacity: 0.4;
+}
+
+.problem-row.is-locked .check-hit {
+  cursor: not-allowed;
+}
+
+.next-pill {
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.practice-order {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .problem-row.is-done .problem-title {
   color: var(--muted);
   text-decoration: line-through;
@@ -2726,7 +2759,7 @@ button.day-chip.is-done {
     text-decoration: underline;
   }
 
-  .problem-row:not(.is-done):hover {
+  .problem-row:not(.is-done, .is-next):hover {
     background: var(--surface-2);
   }
 }

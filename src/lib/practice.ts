@@ -46,8 +46,6 @@ export const problemsOfDay = (day: number) => Array.from({ length: PER_DAY }, (_
 /** Practice day for a date: may be < 1 before the start or > 50 after the end. */
 export const practiceDayFor = (today: string) => daysBetween(PRACTICE_START, today) + 1;
 
-export const clampPracticeDay = (day: number) => Math.min(PRACTICE_DAYS, Math.max(1, day));
-
 export const PRACTICE_DAY_LIST = Array.from({ length: PRACTICE_DAYS }, (_, i) => i + 1);
 
 /** Practice days whose problems belong to a level: 5 per level. */
@@ -64,9 +62,24 @@ export const practiceStore = createLocalStore<PracticeProgress>("plan01:practice
 
 export const usePracticeProgress = practiceStore.useValue;
 
+export const TOTAL_PROBLEMS = PROBLEM_ROWS.length;
+
+/** Problems are done in order: the first one not done yet, or null when all 1000 are done. */
+export function nextProblem(progress: PracticeProgress) {
+  for (let n = 1; n <= TOTAL_PROBLEMS; n++) if (!progress.done[n]) return n;
+  return null;
+}
+
+/** The last problem of the done run, the only one that can be unticked; 0 if none. */
+export const lastDone = (progress: PracticeProgress) => (nextProblem(progress) ?? TOTAL_PROBLEMS + 1) - 1;
+
+export const dayOfProblem = (n: number) => Math.ceil(n / PER_DAY);
+
 export const practiceActions = {
+  /** Ticks only the next problem and unticks only the last done one, so the order always holds. */
   setDone(n: number, done: boolean) {
     const current = practiceStore.get();
+    if (done ? n !== nextProblem(current) : n !== lastDone(current)) return;
     practiceStore.set({ ...current, done: withFlag(current.done, String(n), done) });
   },
 };
