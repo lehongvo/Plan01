@@ -14,7 +14,7 @@ import re
 import sys
 
 ROW = re.compile(
-    r"^\| (\d{4}) \| \[(.+?)\]\(exercises/p\d{4}_([a-z0-9_]+)\.md\) \| (Easy|Medium|Hard) \| .* \| (.+?) \|\s*$"
+    r"^\| (\d{4}) \| \[(.+?)\]\(exercises/p\d{4}_([a-z0-9_]+)\.md\) \| (Easy|Medium|Hard) \| (.*) \| (.+?) \|\s*$"
 )
 SOURCE = re.compile(r"\[(LC|Adapted from LC) (\d+)\]\(https://leetcode\.com/problems/([a-z0-9-]+)/?\)")
 
@@ -35,10 +35,11 @@ def main(course_dir: str, out_file: str) -> None:
             match = ROW.match(line)
             if not match:
                 sys.exit(f"cannot read: {line[:120]}")
-            number, title, stem, difficulty, source = match.groups()
+            number, title, stem, difficulty, topics, source = match.groups()
             if not (level_dir / "exercises" / f"p{number}_{stem}.md").exists():
                 sys.exit(f"missing exercise file for {number}")
-            row = [title, stem, difficulty[0]]
+            # Table cells escape | as \|.
+            row = [title.replace("\\|", "|"), stem, difficulty[0], topics.strip().replace("\\|", "|")]
             leetcode = SOURCE.search(source)
             if leetcode:
                 row += [int(leetcode.group(2)), leetcode.group(3)]
@@ -61,7 +62,7 @@ def main(course_dir: str, out_file: str) -> None:
         "",
         f"export const PRACTICE_LEVELS: PracticeLevel[] = {json.dumps(levels, ensure_ascii=False)};",
         "",
-        "/** Problem n is row n - 1: [title, file stem, difficulty, LeetCode id, LeetCode slug, 1 if adapted]. */",
+        "/** Problem n is row n - 1: [title, file stem, difficulty, topics, LeetCode id, LeetCode slug, 1 if adapted]. */",
         "export const PROBLEM_ROWS: ProblemRow[] = [",
         *(f"  {json.dumps(row, ensure_ascii=False)}," for _, row in rows),
         "];",

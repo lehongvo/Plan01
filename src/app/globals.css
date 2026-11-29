@@ -1209,8 +1209,367 @@ h3 {
 .practice {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 80px;
+}
+
+.practice-hero .forge-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.practice-headline {
+  margin: 2px 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.pace-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pace-chip.is-onTrack {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pace-chip.is-behind {
+  background: color-mix(in srgb, var(--c-medium) 16%, var(--surface));
+  color: var(--c-medium);
+}
+
+.pace-chip.is-before {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.practice-total {
+  grid-area: level;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.practice-big {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-big small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.practice-streak {
+  grid-area: streak;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.practice-streak .flame {
+  width: 26px;
+  height: 34px;
+}
+
+/* The quest: the one problem to do now */
+
+.quest {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 2px solid var(--accent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface) 60%);
+  animation:
+    rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    quest-glow 2.6s 0.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 60ms), 0.6s;
+}
+
+@keyframes quest-glow {
+  50% {
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+.quest.is-finished {
+  border-color: var(--success);
+  animation: rise 0.55s both;
+}
+
+.quest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quest-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ferris);
+}
+
+.difficulty-pill {
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.quest-title {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.quest-topics {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.quest-topics > span:first-child {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.quest-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quest-links .button {
+  flex: 1 1 auto;
+}
+
+.quest-cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label label"
+    "cmd copy";
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.quest-cmd .count {
+  grid-area: label;
+}
+
+.quest-cmd pre {
+  grid-area: cmd;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #15110e;
+  color: #e9e2da;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.quest-copy {
+  grid-area: copy;
+}
+
+.quest-solve {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.quest-undo {
+  align-self: center;
+}
+
+/* One practice day: path, list and day picker */
+
+.practice-day {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   scroll-margin-top: 80px;
+}
+
+.node-path {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 40px));
+  justify-content: space-between;
+  gap: 6px;
+  list-style: none;
+}
+
+.node {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.node .icon {
+  width: 60%;
+  height: 60%;
+}
+
+.node.is-done {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--on-success);
+  animation: pop 0.45s both;
+  animation-delay: calc(var(--n, 0) * 25ms);
+}
+
+.node.is-next {
+  border-color: var(--ferris);
+  background: var(--accent-soft);
+  color: var(--ferris);
+  animation: pulse-ring 1.6s ease-in-out infinite;
+}
+
+.node.is-locked {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.problem-lock {
+  flex: none;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* The 10 levels */
+
+.level-map .card-head {
+  flex-wrap: wrap;
+}
+
+.level-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.level-tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.level-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.level-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tile-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.level-tile .count {
+  font-size: 0.75rem;
+}
+
+.level-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.level-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.level-tile.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.level-tile.is-current .level-num {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.level-tile.is-cleared .level-num,
+.level-tile.is-cleared .level-bar > span {
+  background: var(--success);
+  color: var(--on-success);
+}
+
+.level-tile.is-locked {
+  opacity: 0.72;
+}
+
+.level-tile.is-locked .level-num {
+  color: var(--muted);
 }
 
 .practice-nav {
@@ -1224,10 +1583,10 @@ h3 {
   text-align: center;
 }
 
-.practice-heading h2 {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.practice-heading h3 {
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .icon-button {
@@ -1353,15 +1712,13 @@ button.day-chip.is-done {
 }
 
 .problem-title code,
-.practice-how code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.88em;
-}
-
-.problem-title code {
+.quest-title code,
+.quest-topics code {
   padding: 0 4px;
   border-radius: 5px;
   background: var(--surface-2);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
 }
 
 .problem-row.is-next {
@@ -1432,20 +1789,6 @@ button.day-chip.is-done {
 
 .difficulty-H {
   color: var(--danger);
-}
-
-.practice-how {
-  display: grid;
-  gap: 6px;
-}
-
-.practice-how pre {
-  overflow-x: auto;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  font-size: 0.85rem;
-  line-height: 1.5;
 }
 
 .video-code {
@@ -2697,6 +3040,14 @@ button.day-chip.is-done {
 /* Laptop */
 
 @media (min-width: 1024px) {
+  .node-path {
+    grid-template-columns: repeat(20, minmax(0, 40px));
+  }
+
+  .level-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
   .hero {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: center;
@@ -2746,6 +3097,10 @@ button.day-chip.is-done {
   }
 
   .video-code:hover {
+    border-color: var(--accent);
+  }
+
+  .level-tile:hover {
     border-color: var(--accent);
   }
 

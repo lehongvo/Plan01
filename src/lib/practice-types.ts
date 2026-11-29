@@ -1,7 +1,9 @@
 export type PracticeLevel = { level: number; title: string; dir: string };
 
-/** [title, file stem, difficulty, LeetCode id, LeetCode slug, 1 if only adapted from LeetCode] */
+type Difficulty = "E" | "M" | "H";
+
+/** [title, file stem, difficulty, topics, LeetCode id, LeetCode slug, 1 if only adapted from LeetCode] */
 export type ProblemRow =
-  | [string, string, "E" | "M" | "H"]
-  | [string, string, "E" | "M" | "H", number, string]
-  | [string, string, "E" | "M" | "H", number, string, 1];
+  | [string, string, Difficulty, string]
+  | [string, string, Difficulty, string, number, string]
+  | [string, string, Difficulty, string, number, string, 1];

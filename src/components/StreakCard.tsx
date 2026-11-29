@@ -4,6 +4,7 @@ import { TOTAL_DAYS } from "@/data/plan";
 import { useI18n } from "@/lib/i18n";
 import type { PlanProgress } from "@/lib/plan-progress";
 import { dayMinutes } from "@/lib/schedule";
+import { Flame } from "./icons";
 
 type Props = {
   progress: PlanProgress;
@@ -33,10 +34,7 @@ export default function StreakCard({ progress, todayDay, streak }: Props) {
   return (
     <div className="card streak-card">
       <div className="streak-top">
-        <svg className={`flame${streak > 0 ? " is-lit" : ""}`} viewBox="0 0 24 32" aria-hidden="true">
-          <path d="M12 1c1.5 5 7 8.5 7 16a7 7 0 0 1-14 0c0-3.5 1.5-5.5 3-7 .2 2.4 1.2 3.8 2.6 4.4C9.8 10 10.8 5 12 1z" />
-          <path className="flame-core" d="M12 15c1 2.6 3.5 4 3.5 7.2a3.5 3.5 0 0 1-7 0c0-2.2 1.3-3.2 2.2-4.2.2 1 .7 1.6 1.3 1.8-.2-1.8 0-3.4 0-4.8z" />
-        </svg>
+        <Flame lit={streak > 0} />
         <strong>{t.today.streakDays(streak)}</strong>
       </div>
       <ol className="chain" aria-label={t.today.chain}>
