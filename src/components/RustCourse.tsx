@@ -11,6 +11,7 @@ import { courseDayOn, planDayFor, planDayOfCourseDay } from "@/lib/schedule";
 import CourseDay from "./CourseDay";
 import CourseOverview from "./CourseOverview";
 import CourseTabs from "./CourseTabs";
+import DailyPractice from "./DailyPractice";
 
 /** The 85-video Rust course, one course day per Rust slot from plan day 1. */
 export default function RustCourse() {
@@ -28,6 +29,7 @@ export default function RustCourse() {
 
   return (
     <div className="page">
+      <DailyPractice />
       <CourseOverview stats={stats} startDate={startDate} todayPlanDay={todayPlanDay} />
       <CourseTabs days={course.days} stats={stats} activeDay={day.day} todayDay={todayDay} onSelect={setPickedDay} />
       <CourseDay

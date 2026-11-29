@@ -18,6 +18,7 @@ import {
   weekOf,
 } from "@/lib/schedule";
 import { stagger } from "@/lib/style";
+import { usePracticeProgress } from "@/lib/practice";
 import { totalXp } from "@/lib/xp";
 import DayPlan from "./DayPlan";
 import type { FerrisMood } from "./Ferris";
@@ -50,6 +51,7 @@ export default function TodayView() {
   const { lang, t } = useI18n();
   const progress = usePlanProgress();
   const course = useCourseProgress();
+  const practice = usePracticeProgress();
   const today = useToday();
   const nowMinutes = useNowMinutes();
 
@@ -106,7 +108,7 @@ export default function TodayView() {
           </ProgressRing>
           <p className="count">{t.today.todayRing}</p>
         </div>
-        <LevelCard xp={totalXp(progress, course)} />
+        <LevelCard xp={totalXp(progress, course, practice)} />
         <StreakCard progress={progress} todayDay={todayDay} streak={currentStreak(progress, todayDay)} />
       </section>
 

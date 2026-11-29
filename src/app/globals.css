@@ -23,6 +23,7 @@
   --c-interview: #a21caf;
   --c-upwork: #0369a1;
   --c-review: #57534e;
+  --c-medium: #b45309;
   --shadow: 0 1px 2px rgb(31 27 23 / 0.05), 0 6px 20px rgb(31 27 23 / 0.04);
   --radius: 18px;
   --ferris: #f74c00;
@@ -57,6 +58,7 @@
     --c-interview: #f0abfc;
     --c-upwork: #7dd3fc;
     --c-review: #d6d3d1;
+    --c-medium: #fbbf24;
     --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
     --glow: rgb(247 76 0 / 0.22);
     color-scheme: dark;
@@ -1200,6 +1202,217 @@ h3 {
 .playing {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Daily practice: 20 problems a day */
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-margin-top: 80px;
+}
+
+.practice-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.practice-heading {
+  text-align: center;
+}
+
+.practice-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.practice-level {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.practice-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.practice-days summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.level-days {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+
+.level-row {
+  display: grid;
+  gap: 4px;
+}
+
+.level-chips {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+button.day-chip {
+  width: 100%;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.day-chip.is-done {
+  color: var(--on-success);
+}
+
+.day-chip[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -8px;
+  list-style: none;
+}
+
+.problem-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  border-radius: 12px;
+}
+
+.problem-row + .problem-row {
+  border-top: 1px solid var(--border);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.problem-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 0;
+}
+
+.problem-title {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.problem-title code,
+.practice-how code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.problem-title code {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.problem-row.is-done .problem-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.problem-meta a {
+  color: var(--accent);
+}
+
+.problem-code {
+  font-variant-numeric: tabular-nums;
+}
+
+.difficulty {
+  font-weight: 700;
+}
+
+.difficulty-E {
+  color: var(--success);
+}
+
+.difficulty-M {
+  color: var(--c-medium);
+}
+
+.difficulty-H {
+  color: var(--danger);
+}
+
+.practice-how {
+  display: grid;
+  gap: 6px;
+}
+
+.practice-how pre {
+  overflow-x: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .video-code {
@@ -2501,6 +2714,20 @@ h3 {
 
   .video-code:hover {
     border-color: var(--accent);
+  }
+
+  .icon-button:not(:disabled):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .problem-title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .problem-row:not(.is-done):hover {
+    background: var(--surface-2);
   }
 }
 

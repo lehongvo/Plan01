@@ -1,9 +1,10 @@
 import { courseStore, type CourseProgress } from "./course-progress";
 import { planStore, type PlanProgress } from "./plan-progress";
+import { doneTotal, practiceStore, type PracticeProgress } from "./practice";
 import { planTotals } from "./schedule";
 
 /** XP for everything besides study time, which earns 1 XP per minute. */
-export const XP = { task: 10, video: 5, courseTask: 10 } as const;
+export const XP = { task: 10, video: 5, courseTask: 10, problem: 5 } as const;
 
 export type Level = { level: number; name: string; min: number };
 
@@ -22,12 +23,13 @@ export const LEVELS: Level[] = [
   { level: 10, name: "Core Rustacean", min: 32000 },
 ];
 
-export function totalXp(plan: PlanProgress, course: CourseProgress) {
+export function totalXp(plan: PlanProgress, course: CourseProgress, practice: PracticeProgress) {
   return (
     planTotals(plan).done +
     Object.keys(plan.tasks).length * XP.task +
     Object.keys(course.watched).length * XP.video +
-    Object.keys(course.tasks).length * XP.courseTask
+    Object.keys(course.tasks).length * XP.courseTask +
+    doneTotal(practice) * XP.problem
   );
 }
 
@@ -39,4 +41,4 @@ export function levelInfo(xp: number) {
 }
 
 /** Level from the stores right now; for event handlers comparing before and after an action. */
-export const currentLevel = () => levelInfo(totalXp(planStore.get(), courseStore.get()));
+export const currentLevel = () => levelInfo(totalXp(planStore.get(), courseStore.get(), practiceStore.get()));

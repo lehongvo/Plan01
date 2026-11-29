@@ -42,6 +42,7 @@ Paid client work replaces the EVM block whenever there is a contract, and client
 - **Roadmap**: 4 phases; the kickoff day, weeks 1–14 and the wrap-up, with a chip for each of the 100 days (done / in progress / today).
 - **Tracks**: hours planned vs. studied per track, every weekly checklist.
 - **Rust course**: the 85-video [Rust for beginners (2025)](https://www.youtube.com/playlist?list=PLAscMa3kKhHjBYOTrT20kpYMNQX95KU6i) playlist split into 7 course days, one per 3h Rust slot from Tue 03/11 to Sat 14/11, with an embedded player that marks a video watched when it ends and moves to the next one.
+- **Daily 20** (top of the Rust page): the 1000 Rust problems of [Caramen `learn_11_leetcode_practice`](https://github.com/lehongvo/Caramen/tree/main/learn_11_leetcode_practice), 20 a day for 50 days from Mon 30/11/2026, with a checklist for every day (any day can be ticked), links to each problem on GitHub and LeetCode, and 5 XP per problem.
 - **English / Tiếng Việt** switch (English by default).
 - Built mobile-first for iPhone, with a bottom tab bar, large tap targets and "Add to Home Screen" support. Tablet and laptop get wider layouts.
 - Progress lives in the browser's `localStorage`; **Export / Import** a JSON file to move it to another device.
@@ -72,6 +73,7 @@ On iPhone, open the site in Safari → Share → **Add to Home Screen** to use i
 | `src/data/plan.ts` | Tracks, phases, daily time slots and the weekly focus + checklist of every track |
 | `src/data/quotes.ts` | The 100 daily motivational lines |
 | `src/data/course.ts` | The Rust course: videos per day, practice tasks, links |
+| `src/data/practice.ts` | The 1000 practice problems, generated: run `python3 -I scripts/practice-data.py <path to learn_11_leetcode_practice>` after the problem set changes |
 | `src/lib/i18n.ts` | UI strings in English and Vietnamese |
 
 All user-facing text is written as `bi("English", "Tiếng Việt")`; a plain string reads the same in both languages.

@@ -61,3 +61,19 @@ export function PlayIcon() {
     </svg>
   );
 }
+
+export function ChevronLeftIcon() {
+  return (
+    <svg {...base}>
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon() {
+  return (
+    <svg {...base}>
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
+}
